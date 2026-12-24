@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>위너스학원 | 맞춤형 영어 복습 퀴즈</title>
+  <title>위너스학원 | 🎄 크리스마스 선물 영어 복습 퀴즈</title>
   <style>
     :root {
       --bg: #f4f7ff;
@@ -98,20 +98,16 @@
 <body>
   <div class="app">
     <div class="header">
-      <div class="badge" id="headerBadge">위너스학원 · 맞춤형 영어 복습 퀴즈</div>
-      <h1 id="headerTitle">학생을 선택해 주세요 🎮</h1>
-      <p id="headerSub">김은미 · 장훈화 강사님 담당 학생 · 완료 시 구글 시트 자동 저장</p>
+      <div class="badge" id="headerBadge">🎄 위너스학원 크리스마스 선물</div>
+      <h1 id="headerTitle">학생을 선택해 주세요 🎁</h1>
+      <p id="headerSub">메리 크리스마스! 퀴즈를 풀면 기록이 자동 저장돼요.</p>
     </div>
 
     <!-- 0. 학생 선택 화면 -->
     <div id="pickerScreen" class="card">
       <div class="teacher-group" style="margin-top:0">
-        <div class="teacher-title">👩‍🏫 김은미 강사 담당 (13명)</div>
-        <div id="gridKim" class="student-grid"></div>
-      </div>
-      <div class="teacher-group">
-        <div class="teacher-title">👩‍🏫 장훈화 강사 담당 (11명)</div>
-        <div id="gridJang" class="student-grid"></div>
+        <div class="teacher-title">🎁 내 이름을 눌러 크리스마스 선물 퀴즈를 시작하세요!</div>
+        <div id="gridAll" class="student-grid"></div>
       </div>
     </div>
 
@@ -219,15 +215,14 @@
     }
 
     function renderPicker() {
-      $("gridKim").innerHTML = "";
-      $("gridJang").innerHTML = "";
-      STUDENTS.forEach((st) => {
+      $("gridAll").innerHTML = "";
+      [...STUDENTS].sort((a, b) => a.name.localeCompare(b.name, "ko")).forEach((st) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "student-btn";
         btn.innerHTML = `<div class="st-name">${st.name}</div><div class="st-lv">${st.level}</div>`;
         btn.addEventListener("click", () => selectStudent(st, true));
-        (st.teacher === "김은미" ? $("gridKim") : $("gridJang")).appendChild(btn);
+        $("gridAll").appendChild(btn);
       });
     }
 
@@ -240,8 +235,8 @@
         u.searchParams.set("student", st.name);
         history.replaceState(null, "", u.toString());
       }
-      $("headerBadge").textContent = `위너스학원 · ${st.teacher} 강사 · ${st.level}`;
-      $("headerTitle").textContent = `${st.name} 학생 복습 퀴즈 🎮`;
+      $("headerBadge").textContent = `🎄 위너스학원 크리스마스 선물 · ${st.level}`;
+      $("headerTitle").textContent = `${st.name} 학생을 위한 크리스마스 선물 🎁`;
       $("headerSub").textContent = currentTrack.title;
       $("studentMeta").textContent = st.note ? `진도 참고: ${st.note}` : "";
       $("modeGrid").innerHTML = "";
@@ -270,9 +265,9 @@
         u.searchParams.delete("student");
         history.replaceState(null, "", u.toString());
       }
-      $("headerBadge").textContent = "위너스학원 · 맞춤형 영어 복습 퀴즈";
-      $("headerTitle").textContent = "학생을 선택해 주세요 🎮";
-      $("headerSub").textContent = "김은미 · 장훈화 강사님 담당 학생 · 완료 시 구글 시트 자동 저장";
+      $("headerBadge").textContent = "🎄 위너스학원 크리스마스 선물";
+      $("headerTitle").textContent = "학생을 선택해 주세요 🎁";
+      $("headerSub").textContent = "메리 크리스마스! 퀴즈를 풀면 기록이 자동 저장돼요.";
       $("startScreen").classList.add("hidden");
       $("quizScreen").classList.add("hidden");
       $("resultScreen").classList.add("hidden");
@@ -486,7 +481,7 @@
       const total = currentQuiz.length;
       const correctCount = total - wrongItems.length;
       const today = new Date().toLocaleDateString("ko-KR");
-      const summary = `[위너스학원 복습 결과]\n날짜: ${today}\n담당: ${currentStudent.teacher}\n학생: ${currentStudent.name} (${currentStudent.level})\n결과: ${total}문제 중 ${correctCount}문제 정답 (${Math.round((correctCount / total) * 100)}점)`;
+      const summary = `[위너스학원 🎄 크리스마스 선물 복습 결과]\n날짜: ${today}\n학생: ${currentStudent.name} (${currentStudent.level})\n결과: ${total}문제 중 ${correctCount}문제 정답 (${Math.round((correctCount / total) * 100)}점)`;
       navigator.clipboard.writeText(summary).then(() => showToast("학습 결과가 복사되었습니다!")).catch(() => showToast("복사에 실패했어요."));
     });
 
